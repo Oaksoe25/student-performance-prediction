@@ -1,0 +1,403 @@
+
+.main-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 5%;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #5b21b6;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.brand-icon {
+    font-size: 25px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.nav-links a.active {
+    background: #6d28d9;
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .main-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* =================================
+   STUDENT PREDICTION PAGE
+================================= */
+
+.page-header {
+    background: #6d28d9;
+    color: white;
+    padding: 28px 8%;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+}
+
+.page-header p {
+    margin: 0;
+}
+
+.main-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.primary-btn {
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #6d28d9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: #5b21b6;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-container {
+        margin: 20px auto;
+    }
+}
+
+/* =================================
+   PREDICTION RESULT PAGE
+================================= */
+
+.result-container {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.result-card {
+    padding: 35px;
+}
+
+.result-card h2 {
+    color: #292044;
+    margin-bottom: 25px;
+}
+
+.result {
+    background: #ede9fe;
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 10px;
+}
+
+.result h3 {
+    margin-top: 0;
+    color: #4c1d95;
+}
+
+.value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #5b21b6;
+}
+
+.primary-link,
+.secondary-link {
+    display: inline-block;
+    margin: 12px 5px 0;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-link {
+    background: #6d28d9;
+    color: white;
+}
+
+.primary-link:hover {
+    background: #5b21b6;
+}
+
+.secondary-link {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.secondary-link:hover {
+    background: #ddd6fe;
+}
+
+@media (max-width: 600px) {
+    .result-card {
+        padding: 22px;
+    }
+
+    .primary-link,
+    .secondary-link {
+        display: block;
+    }
+}
+
+/* =================================
+   ANALYTICS DASHBOARD
+================================= */
+
+.dashboard-header {
+    background: #6d28d9;
+    color: white;
+    padding: 25px 5%;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 8px;
+}
+
+.dashboard-header p {
+    margin: 0;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #6d28d9;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.dashboard-card,
+.chart-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-card h3 {
+    font-size: 14px;
+    color: #777;
+    margin-top: 0;
+}
+
+.dashboard-card .number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #6d28d9;
+}
+
+.dashboard-charts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.chart-card h2 {
+    font-size: 18px;
+    margin-top: 0;
+    color: #292044;
+}
+
+.chart-container {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+/* Responsive Dashboard */
+
+@media (max-width: 800px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-container {
+        margin: 20px auto;
+    }
+}
+
+/* =================================
+   MODEL PERFORMANCE PAGE
+================================= */
+
+.performance-header {
+    background: #6d28d9;
+    color: white;
+    padding: 25px 5%;
+}
+
+.performance-header h1 {
+    margin: 0 0 8px;
+}
+
+.performance-header p {
+    margin: 0;
+}
+
+.performance-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.performance-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.performance-card h2 {
+    color: #5b21b6;
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.performance-chart {
+    position: relative;
+    height: 350px;
+    width: 100%;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.performance-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.performance-table th,
+.performance-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.performance-table th {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.performance-table tbody tr:hover {
+    background: #faf5ff;
+}
+
+@media (max-width: 700px) {
+    .performance-card {
+        padding: 18px;
+    }
+
+    .performance-chart {
+        height: 280px;
+    }
+}

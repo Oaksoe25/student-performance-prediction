@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <header class="dashboard-header">
+        <h1>Student Analytics Dashboard</h1>
+        <p>Academic Performance Analysis</p>
+    </header>
+
+    <main class="dashboard-container">
+
+        <a href="/" class="back">← Back to Prediction</a>
+
+        <!-- KPI Cards -->
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Students</h3>
+                <div class="number">{{ total_students }}</div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Pass Rate</h3>
+                <div class="number">{{ pass_rate }}%</div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Fail Rate</h3>
+                <div class="number">{{ fail_rate }}%</div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Average Final Grade</h3>
+                <div class="number">{{ average_grade }}</div>
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <section class="dashboard-charts">
+
+            <div class="chart-card">
+                <h2>Grade Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="gradeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h2>Pass vs Fail</h2>
+                <div class="chart-container">
+                    <canvas id="passChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h2>Average Grade by Study Time</h2>
+                <div class="chart-container">
+                    <canvas id="studyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h2>Gender Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="genderChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Send Flask data to external JavaScript -->
+    <script id="dashboard-data" type="application/json">
+        {{ {
+            "grade_counts": grade_counts,
+            "study_time": study_time,
+            "gender_counts": gender_counts,
+            "pass_count": pass_count,
+            "fail_count": fail_count
+        } | tojson }}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+
+<nav class="main-navbar">
+    <div class="nav-brand">
+        <span class="brand-icon">🎓</span>
+        <span>Student Performance System</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/dashboard"
+           class="{% if request.path == '/dashboard' %}active{% endif %}">
+            Dashboard
+        </a>
+
+        <a href="/"
+           class="{% if request.path == '/' %}active{% endif %}">
+            Student Prediction
+        </a>
+
+        <a href="/model-performance"
+           class="{% if request.path == '/model-performance' %}active{% endif %}">
+            Model Performance
+        </a>
+    </div>
+</nav>

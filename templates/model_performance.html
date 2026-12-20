@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Model Performance Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='js/model_performance.js') }}" defer></script>
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <header class="performance-header">
+        <h1>Model Performance Analysis</h1>
+        <p>Machine Learning Algorithm Comparison</p>
+    </header>
+
+    <main class="performance-container">
+
+        <!-- Pass/Fail Chart -->
+        <section class="performance-card">
+            <h2>Pass/Fail Prediction</h2>
+
+            <div class="performance-chart">
+                <canvas id="passChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Grade Prediction Chart -->
+        <section class="performance-card">
+            <h2>Grade Prediction</h2>
+
+            <div class="performance-chart">
+                <canvas id="gradeChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Model Comparison Table -->
+        <section class="performance-card">
+
+            <h2>Complete Model Comparison</h2>
+
+            <div class="table-container">
+
+                <table class="performance-table">
+
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Model</th>
+                            <th>CV Accuracy</th>
+                            <th>CV Macro F1</th>
+                            <th>Test Accuracy</th>
+                            <th>Test F1</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for row in results %}
+                        <tr>
+                            <td>{{ row.Task }}</td>
+                            <td>{{ row.Model }}</td>
+                            <td>{{ row["CV Accuracy"] }}</td>
+                            <td>{{ row["CV Macro F1"] }}</td>
+                            <td>{{ row["Test Accuracy"] }}</td>
+                            <td>{{ row["Test F1"] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Flask data for JavaScript -->
+    <script id="performance-data" type="application/json">
+        {{ {
+            "pass_results": pass_results,
+            "grade_results": grade_results
+        } | tojson }}
+    </script>
+
+</body>
+</html>

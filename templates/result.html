@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <header class="page-header">
+        <h1>Prediction Results</h1>
+        <p>Student Academic Performance Analysis</p>
+    </header>
+
+    <main class="result-container">
+
+        <div class="card result-card">
+
+            <h2>Prediction Summary</h2>
+
+            <div class="result">
+                <h3>Pass / Fail Prediction</h3>
+                <div class="value">{{ pass_prediction }}</div>
+            </div>
+
+            <div class="result">
+                <h3>Academic Grade Prediction</h3>
+                <div class="value">{{ grade_prediction }}</div>
+            </div>
+
+            <a href="/" class="primary-link">
+                Predict Another Student
+            </a>
+
+            <a href="/dashboard" class="secondary-link">
+                View Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

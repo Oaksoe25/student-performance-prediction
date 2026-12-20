@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <header class="page-header">
+        <h1>Student Performance Prediction</h1>
+        <p>Machine Learning Based Academic Performance Analysis</p>
+    </header>
+
+    <main class="main-container">
+
+        <div class="card">
+
+            <h2>Student Information</h2>
+            <p>Enter the student's information below.</p>
+
+            <form action="/predict" method="POST">
+
+                <div class="form-grid">
+
+                    {% for field, options in categorical_options.items() %}
+                    <div class="form-group">
+
+                        <label for="{{ field }}">
+                            {{ field.replace('_', ' ').title() }}
+                        </label>
+
+                        <select
+                            id="{{ field }}"
+                            name="{{ field }}"
+                            required
+                        >
+                            {% for option in options %}
+                            <option value="{{ option }}">
+                                {{ option }}
+                            </option>
+                            {% endfor %}
+                        </select>
+
+                    </div>
+                    {% endfor %}
+
+
+                    {% for field, info in numerical_info.items() %}
+                    <div class="form-group">
+
+                        <label for="{{ field }}">
+                            {{ field.replace('_', ' ').title() }}
+                        </label>
+
+                        <input
+                            type="number"
+                            id="{{ field }}"
+                            name="{{ field }}"
+                            min="{{ info.min }}"
+                            max="{{ info.max }}"
+                            step="any"
+                            value="{{ info.default }}"
+                            required
+                        >
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Predict Performance
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
