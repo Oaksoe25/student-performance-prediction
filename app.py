@@ -363,6 +363,199 @@ def dashboard():
 
         return f"Dashboard Error: {str(e)}", 500
 
+# =========================================
+# DATA ANALYSIS PAGE
+# =========================================
+
+@app.route("/data-analysis")
+def data_analysis():
+
+    try:
+        # Load dataset
+        data_path = os.path.join(
+            DATA_DIR,
+            "student-mat.csv"
+        )
+
+        df = pd.read_csv(
+            data_path,
+            sep=None,
+            engine="python"
+        )
+
+        df.columns = df.columns.str.strip()
+
+        # Validate important columns
+        required_columns = [
+            "age",
+            "sex",
+            "G1",
+            "G2",
+            "G3",
+            "studytime",
+            "absences"
+        ]
+
+        for col in required_columns:
+            if col not in df.columns:
+                raise ValueError(
+                    f"Missing required column: {col}"
+                )
+
+        # =================================
+        # GENERAL STATISTICS
+        # =================================
+
+        total_students = len(df)
+
+        average_age = round(
+            df["age"].mean(), 1
+        )
+
+        average_g1 = round(
+            df["G1"].mean(), 2
+        )
+
+        average_g2 = round(
+            df["G2"].mean(), 2
+        )
+
+        average_g3 = round(
+            df["G3"].mean(), 2
+        )
+
+        average_absences = round(
+            df["absences"].mean(), 1
+        )
+
+        # =================================
+        # GENDER DISTRIBUTION
+        # =================================
+
+        gender_counts = (
+            df["sex"]
+            .value_counts()
+            .to_dict()
+        )
+
+        # =================================
+        # AGE DISTRIBUTION
+        # =================================
+
+        age_counts = (
+            df["age"]
+            .value_counts()
+            .sort_index()
+            .to_dict()
+        )
+
+        # =================================
+        # GRADE PROGRESSION
+        # =================================
+
+        grade_progression = {
+            "labels": ["G1", "G2", "G3"],
+            "values": [
+                average_g1,
+                average_g2,
+                average_g3
+            ]
+        }
+
+        # =================================
+        # STUDY TIME ANALYSIS
+        # =================================
+
+        study_analysis = (
+            df.groupby("studytime")["G3"]
+            .mean()
+            .round(2)
+            .to_dict()
+        )
+
+        # =================================
+        # PASS / FAIL DISTRIBUTION
+        # =================================
+
+        pass_count = int(
+            (df["G3"] >= 10).sum()
+        )
+
+        fail_count = int(
+            (df["G3"] < 10).sum()
+        )
+
+        pass_fail = {
+            "Pass": pass_count,
+            "Fail": fail_count
+        }
+
+        # =================================
+        # ABSENCES ANALYSIS
+        # =================================
+
+        absence_analysis = (
+            df.groupby("absences")["G3"]
+            .mean()
+            .round(2)
+            .to_dict()
+        )
+
+        # =================================
+        # CORRELATION WITH FINAL GRADE
+        # =================================
+
+        numeric_df = df.select_dtypes(
+            include="number"
+        )
+
+        correlations = (
+            numeric_df.corr()["G3"]
+            .drop("G3")
+            .dropna()
+            .sort_values(
+                ascending=False
+            )
+            .round(2)
+            .to_dict()
+        )
+
+        # =================================
+        # RENDER DATA ANALYSIS PAGE
+        # =================================
+
+        return render_template(
+            "data_analysis.html",
+
+            total_students=total_students,
+            average_age=average_age,
+
+            average_g1=average_g1,
+            average_g2=average_g2,
+            average_g3=average_g3,
+
+            average_absences=average_absences,
+
+            gender_counts=gender_counts,
+            age_counts=age_counts,
+
+            grade_progression=grade_progression,
+            study_analysis=study_analysis,
+
+            pass_fail=pass_fail,
+            absence_analysis=absence_analysis,
+
+            correlations=correlations
+        )
+
+    except Exception as e:
+
+        app.logger.exception(
+            "Data Analysis failed"
+        )
+
+        return f"Data Analysis Error: {str(e)}", 500
+
 
 # =========================================
 # MODEL PERFORMANCE COMPARISON

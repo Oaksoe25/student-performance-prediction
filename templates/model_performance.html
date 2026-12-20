@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Model Performance Analysis</title>
+    <title>Model Performance | Student Prediction</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -16,39 +16,118 @@
     <script src="{{ url_for('static', filename='js/model_performance.js') }}" defer></script>
 </head>
 
-<body>
+<body class="performance-page">
 
     {% include 'navbar.html' %}
 
-    <header class="performance-header">
-        <h1>Model Performance Analysis</h1>
-        <p>Machine Learning Algorithm Comparison</p>
-    </header>
+    <main class="performance-main">
 
-    <main class="performance-container">
+        <!-- PAGE HEADER -->
+        <section class="performance-hero">
 
-        <!-- Pass/Fail Chart -->
-        <section class="performance-card">
-            <h2>Pass/Fail Prediction</h2>
-
-            <div class="performance-chart">
-                <canvas id="passChart"></canvas>
+            <div class="performance-badge">
+                ✦ MACHINE LEARNING EVALUATION
             </div>
+
+            <h1>Model Performance <span>Analysis</span></h1>
+
+            <p>
+                Evaluate and compare Machine Learning algorithms
+                to understand their predictive performance.
+            </p>
+
         </section>
 
-        <!-- Grade Prediction Chart -->
-        <section class="performance-card">
-            <h2>Grade Prediction</h2>
+        <!-- OVERVIEW -->
+        <section class="performance-overview">
 
-            <div class="performance-chart">
-                <canvas id="gradeChart"></canvas>
+            <div class="overview-card">
+                <div class="overview-icon purple-icon">🌳</div>
+                <div>
+                    <h3>Decision Tree</h3>
+                    <p>Tree-based algorithm</p>
+                </div>
             </div>
+
+            <div class="overview-card">
+                <div class="overview-icon green-icon">🌲</div>
+                <div>
+                    <h3>Random Forest</h3>
+                    <p>Ensemble learning</p>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon blue-icon">📊</div>
+                <div>
+                    <h3>Logistic Regression</h3>
+                    <p>Linear classification</p>
+                </div>
+            </div>
+
         </section>
 
-        <!-- Model Comparison Table -->
-        <section class="performance-card">
+        <!-- PERFORMANCE CHARTS -->
+        <section class="performance-section">
 
-            <h2>Complete Model Comparison</h2>
+            <div class="performance-section-heading">
+                <div>
+                    <span class="section-label">VISUAL COMPARISON</span>
+                    <h2>Model Evaluation Charts</h2>
+                    <p>Compare the predictive performance of each algorithm.</p>
+                </div>
+            </div>
+
+            <div class="performance-chart-grid">
+
+                <div class="performance-card">
+
+                    <div class="performance-card-heading">
+                        <div>
+                            <h3>Pass/Fail Prediction</h3>
+                            <p>Classification model comparison</p>
+                        </div>
+                        <span class="chart-tag">PASS / FAIL</span>
+                    </div>
+
+                    <div class="performance-chart">
+                        <canvas id="passChart"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="performance-card">
+
+                    <div class="performance-card-heading">
+                        <div>
+                            <h3>Grade Prediction</h3>
+                            <p>Academic grade classification comparison</p>
+                        </div>
+                        <span class="chart-tag">GRADE</span>
+                    </div>
+
+                    <div class="performance-chart">
+                        <canvas id="gradeChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MODEL COMPARISON TABLE -->
+        <section class="performance-card comparison-section">
+
+            <div class="performance-card-heading table-heading">
+                <div>
+                    <span class="section-label">DETAILED EVALUATION</span>
+                    <h2>Complete Model Comparison</h2>
+                    <p>Performance metrics for all evaluated algorithms.</p>
+                </div>
+
+                <span class="chart-tag">MODEL RESULTS</span>
+            </div>
 
             <div class="table-container">
 
@@ -69,11 +148,11 @@
                         {% for row in results %}
                         <tr>
                             <td>{{ row.Task }}</td>
-                            <td>{{ row.Model }}</td>
-                            <td>{{ row["CV Accuracy"] }}</td>
-                            <td>{{ row["CV Macro F1"] }}</td>
-                            <td>{{ row["Test Accuracy"] }}</td>
-                            <td>{{ row["Test F1"] }}</td>
+                            <td><strong>{{ row.Model }}</strong></td>
+                            <td>{{ "%.3f"|format(row["CV Accuracy"]) }}</td>
+                            <td>{{ "%.3f"|format(row["CV Macro F1"]) }}</td>
+                            <td>{{ "%.3f"|format(row["Test Accuracy"]) }}</td>
+                            <td>{{ "%.3f"|format(row["Test F1"]) }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -82,7 +161,22 @@
 
             </div>
 
+            <div class="performance-note">
+                <span>ⓘ</span>
+                <p>
+                    CV refers to Cross-Validation performance.
+                    Test metrics represent the model's performance
+                    on the held-out test dataset.
+                </p>
+            </div>
+
         </section>
+
+        <!-- FOOTER -->
+        <footer class="performance-footer">
+            Student Academic Performance Prediction System
+            <span>Machine Learning Model Evaluation</span>
+        </footer>
 
     </main>
 

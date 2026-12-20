@@ -11,23 +11,54 @@
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-<body>
+<body class="prediction-page">
 
     {% include 'navbar.html' %}
 
-    <header class="page-header">
-        <h1>Student Performance Prediction</h1>
-        <p>Machine Learning Based Academic Performance Analysis</p>
-    </header>
+    <main class="prediction-container">
 
-    <main class="main-container">
+        <section class="prediction-hero">
+            <div class="hero-badge">
+                <span>✦</span> AI-Powered Academic Analysis
+            </div>
 
-        <div class="card">
+            <h1>Student Performance<br>
+                <span>Prediction System</span>
+            </h1>
 
-            <h2>Student Information</h2>
-            <p>Enter the student's information below.</p>
+            <p>
+                Analyze student academic information and predict
+                their potential performance using Machine Learning.
+            </p>
 
-            <form action="/predict" method="POST">
+            <div class="hero-features">
+                <span>✓ Data-driven insights</span>
+                <span>✓ Machine Learning</span>
+                <span>✓ Academic analysis</span>
+            </div>
+        </section>
+
+        <section class="prediction-card">
+
+            <div class="form-card-header">
+                <div>
+                    <span class="section-label">STUDENT ASSESSMENT</span>
+                    <h2>Student Information</h2>
+                    <p>Enter the information below to generate a prediction.</p>
+                </div>
+
+                <div class="form-icon">🎓</div>
+            </div>
+
+            <form action="{{ url_for('predict') }}" method="POST">
+
+                <div class="form-section-title">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h3>Personal & Background Information</h3>
+                        <p>Student demographic and family details</p>
+                    </div>
+                </div>
 
                 <div class="form-grid">
 
@@ -38,21 +69,28 @@
                             {{ field.replace('_', ' ').title() }}
                         </label>
 
-                        <select
-                            id="{{ field }}"
-                            name="{{ field }}"
-                            required
-                        >
+                        <select id="{{ field }}" name="{{ field }}" required>
                             {% for option in options %}
-                            <option value="{{ option }}">
-                                {{ option }}
-                            </option>
+                            <option value="{{ option }}">{{ option }}</option>
                             {% endfor %}
                         </select>
 
                     </div>
                     {% endfor %}
 
+                </div>
+
+                <div class="form-divider"></div>
+
+                <div class="form-section-title">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h3>Academic & Social Information</h3>
+                        <p>Study habits, academic history and other factors</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
 
                     {% for field, info in numerical_info.items() %}
                     <div class="form-group">
@@ -72,18 +110,43 @@
                             required
                         >
 
+                        {% if field in ['G1', 'G2'] %}
+                        <small>Previous grading period score</small>
+                        {% endif %}
+
                     </div>
                     {% endfor %}
 
                 </div>
 
-                <button type="submit" class="primary-btn">
-                    Predict Performance
-                </button>
+                <div class="form-note">
+                    <span>ⓘ</span>
+                    <p>
+                        Please provide accurate information.
+                        The prediction is an estimate based on the
+                        trained Machine Learning models.
+                    </p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="reset-btn">
+                        Reset Form
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Predict Performance
+                        <span>→</span>
+                    </button>
+                </div>
 
             </form>
 
-        </div>
+        </section>
+
+        <footer class="prediction-footer">
+            Student Academic Performance Prediction System
+            <span>Powered by Machine Learning</span>
+        </footer>
 
     </main>
 

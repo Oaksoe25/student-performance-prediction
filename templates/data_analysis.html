@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Analysis | Student Performance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='js/data_analysis.js') }}" defer></script>
+</head>
+
+<body class="data-analysis-page">
+
+    {% include 'navbar.html' %}
+
+    <main class="analysis-main">
+
+        <!-- HEADER -->
+        <section class="analysis-hero">
+            <span class="analysis-badge">✦ EXPLORATORY DATA ANALYSIS</span>
+
+            <h1>Student Data <span>Analysis</span></h1>
+
+            <p>
+                Explore student demographics, academic performance,
+                study habits and relationships within the dataset.
+            </p>
+        </section>
+
+        <!-- KPI CARDS -->
+        <section class="analysis-kpi-grid">
+
+            <div class="analysis-kpi-card">
+                <div class="analysis-kpi-icon">👥</div>
+                <h2>{{ total_students }}</h2>
+                <p>Total Students</p>
+            </div>
+
+            <div class="analysis-kpi-card">
+                <div class="analysis-kpi-icon">🎂</div>
+                <h2>{{ average_age }}</h2>
+                <p>Average Age</p>
+            </div>
+
+            <div class="analysis-kpi-card">
+                <div class="analysis-kpi-icon">📚</div>
+                <h2>{{ average_g3 }}</h2>
+                <p>Average Final Grade</p>
+            </div>
+
+            <div class="analysis-kpi-card">
+                <div class="analysis-kpi-icon">📅</div>
+                <h2>{{ average_absences }}</h2>
+                <p>Average Absences</p>
+            </div>
+
+        </section>
+
+        <!-- GRADE ANALYSIS -->
+        <section class="analysis-section">
+            <div class="analysis-section-heading">
+                <span class="section-label">ACADEMIC PERFORMANCE</span>
+                <h2>Grade Progression Analysis</h2>
+                <p>Average grades across three grading periods.</p>
+            </div>
+
+            <div class="analysis-chart-grid">
+
+                <div class="analysis-chart-card">
+                    <h3>Average Grade Progression</h3>
+                    <div class="analysis-chart-container">
+                        <canvas id="gradeProgressionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analysis-chart-card">
+                    <h3>Pass / Fail Distribution</h3>
+                    <div class="analysis-chart-container">
+                        <canvas id="analysisPassChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DEMOGRAPHICS -->
+        <section class="analysis-section">
+            <div class="analysis-section-heading">
+                <span class="section-label">STUDENT DEMOGRAPHICS</span>
+                <h2>Student Background Analysis</h2>
+            </div>
+
+            <div class="analysis-chart-grid">
+
+                <div class="analysis-chart-card">
+                    <h3>Gender Distribution</h3>
+                    <div class="analysis-chart-container">
+                        <canvas id="genderAnalysisChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analysis-chart-card">
+                    <h3>Age Distribution</h3>
+                    <div class="analysis-chart-container">
+                        <canvas id="ageAnalysisChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STUDY HABITS -->
+        <section class="analysis-section">
+            <div class="analysis-section-heading">
+                <span class="section-label">STUDENT BEHAVIOR</span>
+                <h2>Study Habits Analysis</h2>
+                <p>Explore how study time and absences relate to academic performance.</p>
+            </div>
+
+            <div class="analysis-chart-grid">
+
+                <div class="analysis-chart-card">
+                    <h3>Average Grade by Study Time</h3>
+                    <div class="analysis-chart-container">
+                        <canvas id="studyAnalysisChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analysis-chart-card">
+                    <h3>Average Grade by Absences</h3>
+                    <div class="analysis-chart-container">
+                        <canvas id="absenceAnalysisChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CORRELATION -->
+        <section class="analysis-section">
+            <div class="analysis-section-heading">
+                <span class="section-label">STATISTICAL ANALYSIS</span>
+                <h2>Correlation with Final Grade (G3)</h2>
+                <p>
+                    Pearson correlation coefficients between numerical
+                    variables and the final grade.
+                </p>
+            </div>
+
+            <div class="analysis-chart-card">
+                <div class="analysis-chart-container">
+                    <canvas id="correlationChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATA -->
+        <script id="analysis-data" type="application/json">
+        {{ {
+            "gender_counts": gender_counts,
+            "age_counts": age_counts,
+            "grade_progression": grade_progression,
+            "study_analysis": study_analysis,
+            "pass_fail": pass_fail,
+            "absence_analysis": absence_analysis,
+            "correlations": correlations
+        } | tojson }}
+        </script>
+
+        <footer class="analysis-footer">
+            Student Academic Performance Prediction System
+            <span>Exploratory Data Analysis</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>
