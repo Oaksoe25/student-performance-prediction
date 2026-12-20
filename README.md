@@ -153,6 +153,20 @@ Student_Performance_Prediction/
         └── data_analysis.js
 ```
 
+## 📓 Model Training Notebook
+
+The complete Machine Learning development process is available in the Google Colab notebook.
+
+[View Student Performance Model Training Notebook](notebooks/01_Student_Data_Preparation.ipynb)
+
+The notebook includes:
+- Data preprocessing and exploration
+- Exploratory Data Analysis (EDA)
+- Model training and comparison
+- 5-Fold Stratified Cross-Validation
+- Model evaluation
+- Exporting trained models using Joblib
+
 ## 🚀 Installation and Setup
 
 ### 1. Clone the Repository
