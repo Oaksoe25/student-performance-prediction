@@ -7,9 +7,9 @@ import pandas as pd
 
 app = Flask(__name__)
 
-# =================================
+# =========================================
 # PROJECT PATHS
-# =================================
+# =========================================
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -17,9 +17,15 @@ MODEL_DIR = os.path.join(BASE_DIR, "models")
 CONFIG_DIR = os.path.join(BASE_DIR, "config")
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
-# =================================
-# LOAD MODELS AND CONFIGURATIONS
-# =================================
+RESULTS_PATH = os.path.join(
+    BASE_DIR,
+    "model_comparison_results.csv"
+)
+
+
+# =========================================
+# LOAD MODELS
+# =========================================
 
 pass_fail_model = joblib.load(
     os.path.join(MODEL_DIR, "pass_fail_model.pkl")
@@ -29,16 +35,27 @@ grade_model = joblib.load(
     os.path.join(MODEL_DIR, "grade_model.pkl")
 )
 
-with open(os.path.join(CONFIG_DIR, "feature_columns.json")) as f:
+
+# =========================================
+# LOAD CONFIGURATIONS
+# =========================================
+
+with open(
+    os.path.join(CONFIG_DIR, "feature_columns.json"),
+    encoding="utf-8"
+) as f:
     features = json.load(f)
 
-with open(os.path.join(CONFIG_DIR, "input_config.json")) as f:
+with open(
+    os.path.join(CONFIG_DIR, "input_config.json"),
+    encoding="utf-8"
+) as f:
     input_config = json.load(f)
 
 
-# =================================
+# =========================================
 # HOME PAGE
-# =================================
+# =========================================
 
 @app.route("/")
 def home():
@@ -50,9 +67,9 @@ def home():
     )
 
 
-# =================================
-# STUDENT PREDICTION
-# =================================
+# =========================================
+# STUDENT PERFORMANCE PREDICTION
+# =========================================
 
 @app.route("/predict", methods=["POST"])
 def predict():
@@ -60,11 +77,11 @@ def predict():
     try:
         student_data = {}
 
-        # Categorical inputs
+        # Get categorical inputs
         for col in input_config["categorical_options"]:
             student_data[col] = request.form[col]
 
-        # Numerical inputs
+        # Get numerical inputs
         for col in input_config["numerical_info"]:
             student_data[col] = float(request.form[col])
 
@@ -74,10 +91,10 @@ def predict():
             columns=features
         )
 
-        # Predict Pass / Fail
+        # Pass / Fail Prediction
         pass_prediction = pass_fail_model.predict(input_df)[0]
 
-        # Predict Grade Category
+        # Grade Category Prediction
         grade_prediction = grade_model.predict(input_df)[0]
 
         return render_template(
@@ -88,54 +105,81 @@ def predict():
 
     except Exception as e:
         app.logger.exception("Prediction failed")
+
         return f"Prediction Error: {str(e)}", 400
 
 
-# =================================
+# =========================================
 # ANALYTICS DASHBOARD
-# =================================
+# =========================================
 
 @app.route("/dashboard")
 def dashboard():
 
     try:
+        # Load dataset
         data_path = os.path.join(
             DATA_DIR,
             "student-mat.csv"
         )
 
-        df = pd.read_csv(data_path, sep=None, engine="python")
+        df = pd.read_csv(
+            data_path,
+            sep=None,
+            engine="python"
+        )
+
         df.columns = df.columns.str.strip()
 
-        # Check required columns
-        required_columns = ["G3", "studytime", "sex"]
+        # Validate required columns
+        required_columns = [
+            "G3",
+            "studytime",
+            "sex"
+        ]
 
         for col in required_columns:
             if col not in df.columns:
-                raise ValueError(f"Missing column: {col}")
+                raise ValueError(
+                    f"Missing required dataset column: {col}"
+                )
 
-        # Pass / Fail
+        # =================================
+        # PASS / FAIL
+        # =================================
+
         df["Pass_Fail"] = df["G3"].apply(
             lambda score: "Pass" if score >= 10 else "Fail"
         )
 
-        # Grade Categories
+        # =================================
+        # GRADE CATEGORIES
+        # =================================
+
         def assign_grade(score):
 
             if score >= 16:
                 return "A"
+
             elif score >= 14:
                 return "B"
+
             elif score >= 12:
                 return "C"
+
             elif score >= 10:
                 return "D"
 
             return "F"
 
-        df["Grade_Category"] = df["G3"].apply(assign_grade)
+        df["Grade_Category"] = df["G3"].apply(
+            assign_grade
+        )
 
-        # KPI Calculations
+        # =================================
+        # KPI CALCULATIONS
+        # =================================
+
         total_students = len(df)
 
         pass_count = int(
@@ -154,17 +198,28 @@ def dashboard():
             fail_count / total_students * 100, 1
         ) if total_students else 0
 
-        average_grade = round(df["G3"].mean(), 2)
+        average_grade = round(
+            df["G3"].mean(), 2
+        )
 
-        # Grade Distribution
+        # =================================
+        # GRADE DISTRIBUTION
+        # =================================
+
         grade_counts = (
             df["Grade_Category"]
             .value_counts()
-            .reindex(["A", "B", "C", "D", "F"], fill_value=0)
+            .reindex(
+                ["A", "B", "C", "D", "F"],
+                fill_value=0
+            )
             .to_dict()
         )
 
-        # Average Grade by Study Time
+        # =================================
+        # STUDY TIME ANALYSIS
+        # =================================
+
         study_time = (
             df.groupby("studytime")["G3"]
             .mean()
@@ -172,21 +227,132 @@ def dashboard():
             .to_dict()
         )
 
-        # Gender Distribution
+        # =================================
+        # GENDER DISTRIBUTION
+        # =================================
+
         gender_counts = (
             df["sex"]
             .value_counts()
             .to_dict()
         )
 
+        # =================================
+        # KEY INSIGHTS
+        # =================================
+
+        most_common_grade = max(
+            grade_counts,
+            key=grade_counts.get
+        )
+
+        most_common_grade_count = int(
+            grade_counts[most_common_grade]
+        )
+
+        highest_study_level = max(
+            study_time,
+            key=study_time.get
+        )
+
+        highest_study_grade = study_time[
+            highest_study_level
+        ]
+
+        
+        # =================================
+        # BEST MODEL ACCURACY
+        # =================================
+
+        results_df = pd.read_csv(RESULTS_PATH)
+
+        # Find Pass/Fail model results
+        pass_results = results_df[
+            results_df["Task"] == "Pass/Fail Prediction"
+        ].copy()
+
+        if pass_results.empty:
+            raise ValueError(
+                "No Pass/Fail Prediction results found."
+            )
+
+        # Find model with highest accuracy
+        best_model = pass_results.loc[
+            pass_results["Test Accuracy"].idxmax()
+        ]
+
+        best_accuracy = float(
+            best_model["Test Accuracy"]
+        )
+
+        # Support decimal or percentage accuracy
+        if best_accuracy <= 1:
+            best_accuracy *= 100
+
+        best_accuracy = round(best_accuracy, 1)
+
+        best_model_name = str(
+            best_model["Model"]
+        )
+        key_insights = [
+                    {
+                        "title": "Student Pass Rate",
+                        "value": f"{pass_rate}%",
+                        "description": (
+                            f"{pass_count} out of {total_students} "
+                            "students passed."
+                        )
+                    },
+                    {
+                        "title": "Most Common Grade",
+                        "value": most_common_grade,
+                        "description": (
+                            f"{most_common_grade_count} students "
+                            f"received grade {most_common_grade}."
+                        )
+                    },
+                    {
+                        "title": "Study Time Analysis",
+                        "value": f"Level {highest_study_level}",
+                        "description": (
+                            f"Highest average grade: "
+                            f"{highest_study_grade}/20."
+                        )
+                    },
+                    {
+                        "title": "Best Prediction Model",
+                        "value": best_model_name,
+                        "description": (
+                            f"Test accuracy: {best_accuracy}%."
+                        )
+                    }
+                ]
+        
+        # Number of input features
+        feature_count = len(features)
+
+        # =================================
+        # RENDER DASHBOARD
+        # =================================
+
         return render_template(
             "dashboard.html",
+
+            # Main KPIs
             total_students=total_students,
             pass_count=pass_count,
             fail_count=fail_count,
             pass_rate=pass_rate,
             fail_rate=fail_rate,
             average_grade=average_grade,
+            key_insights=key_insights,
+
+            # Model KPIs
+            best_accuracy=best_accuracy,
+            best_model_name=best_model_name,
+            feature_count=feature_count,
+
+            # Chart data
             grade_counts=grade_counts,
             study_time=study_time,
             gender_counts=gender_counts
@@ -194,50 +360,61 @@ def dashboard():
 
     except Exception as e:
         app.logger.exception("Dashboard failed")
+
         return f"Dashboard Error: {str(e)}", 500
 
 
-# =================================
-# MODEL PERFORMANCE
-# =================================
+# =========================================
+# MODEL PERFORMANCE COMPARISON
+# =========================================
 
 @app.route("/model-performance")
 def model_performance():
 
     try:
-        results_path = os.path.join(
-            BASE_DIR,
-            "model_comparison_results.csv"
-        )
+        results_df = pd.read_csv(RESULTS_PATH)
 
-        results_df = pd.read_csv(results_path)
-
-        # Round metrics
+        # Round numerical metrics
         results_df = results_df.round(3)
 
+        # Pass / Fail results
         pass_results = results_df[
             results_df["Task"] == "Pass/Fail Prediction"
         ]
 
+        # Grade prediction results
         grade_results = results_df[
             results_df["Task"] == "Grade Prediction"
         ]
 
         return render_template(
             "model_performance.html",
-            results=results_df.to_dict(orient="records"),
-            pass_results=pass_results.to_dict(orient="records"),
-            grade_results=grade_results.to_dict(orient="records")
+
+            results=results_df.to_dict(
+                orient="records"
+            ),
+
+            pass_results=pass_results.to_dict(
+                orient="records"
+            ),
+
+            grade_results=grade_results.to_dict(
+                orient="records"
+            )
         )
 
     except Exception as e:
-        app.logger.exception("Model performance page failed")
+        app.logger.exception(
+            "Model performance page failed"
+        )
+
         return f"Model Performance Error: {str(e)}", 500
 
 
-# =================================
+# =========================================
 # RUN APPLICATION
-# =================================
+# =========================================
 
 if __name__ == "__main__":
+
     app.run(debug=True)

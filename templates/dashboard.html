@@ -6,89 +6,262 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Analytics Dashboard</title>
+    <title>Student Performance | Dashboard</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
 </head>
 
-<body>
+<body class="modern-dashboard">
 
-    {% include 'navbar.html' %}
+    <div class="dashboard-layout">
 
-    <header class="dashboard-header">
-        <h1>Student Analytics Dashboard</h1>
-        <p>Academic Performance Analysis</p>
-    </header>
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
 
-    <main class="dashboard-container">
-
-        <a href="/" class="back">← Back to Prediction</a>
-
-        <!-- KPI Cards -->
-        <section class="dashboard-cards">
-
-            <div class="dashboard-card">
-                <h3>Total Students</h3>
-                <div class="number">{{ total_students }}</div>
+            <div class="sidebar-brand">
+                <div class="brand-logo">🎓</div>
+                <h2>Student Performance</h2>
+                <p>Prediction System</p>
             </div>
 
-            <div class="dashboard-card">
-                <h3>Pass Rate</h3>
-                <div class="number">{{ pass_rate }}%</div>
+            <nav class="sidebar-menu">
+
+                <a href="/dashboard" class="sidebar-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="/" class="sidebar-link">
+                    <span>✎</span> Predict Performance
+                </a>
+
+                <a href="/model-performance" class="sidebar-link">
+                    <span>▥</span> Model Comparison
+                </a>
+
+                <a href="/dashboard" class="sidebar-link">
+                    <span>◷</span> Data Analysis
+                </a>
+
+                <a href="#about-project" class="sidebar-link">
+                    <span>ⓘ</span> About Project
+                </a>
+
+            </nav>
+
+            <div class="sidebar-project">
+                <div class="sidebar-project-icon">📚</div>
+                <h3>Machine Learning Project</h3>
+                <p>Predict and analyze student academic performance.</p>
+                <span class="version-tag">v1.0.0</span>
             </div>
 
-            <div class="dashboard-card">
-                <h3>Fail Rate</h3>
-                <div class="number">{{ fail_rate }}%</div>
-            </div>
+        </aside>
 
-            <div class="dashboard-card">
-                <h3>Average Final Grade</h3>
-                <div class="number">{{ average_grade }}</div>
-            </div>
+        <!-- MAIN CONTENT -->
+        <div class="dashboard-main">
 
-        </section>
+            <!-- TOPBAR -->
+            <header class="dashboard-topbar">
 
-        <!-- Charts -->
-        <section class="dashboard-charts">
-
-            <div class="chart-card">
-                <h2>Grade Distribution</h2>
-                <div class="chart-container">
-                    <canvas id="gradeChart"></canvas>
+                <div class="topbar-left">
+                    <span class="topbar-menu-icon">☰</span>
                 </div>
-            </div>
 
-            <div class="chart-card">
-                <h2>Pass vs Fail</h2>
-                <div class="chart-container">
-                    <canvas id="passChart"></canvas>
+                <div class="topbar-user">
+                    <span class="notification-icon">♧</span>
+                    <div class="user-avatar">👤</div>
+                    <span>Student Analytics</span>
                 </div>
-            </div>
 
-            <div class="chart-card">
-                <h2>Average Grade by Study Time</h2>
-                <div class="chart-container">
-                    <canvas id="studyChart"></canvas>
-                </div>
-            </div>
+            </header>
 
-            <div class="chart-card">
-                <h2>Gender Distribution</h2>
-                <div class="chart-container">
-                    <canvas id="genderChart"></canvas>
-                </div>
-            </div>
+            <main class="dashboard-content">
 
-        </section>
+                <!-- PAGE HEADER -->
+                <section class="dashboard-title-row">
 
-    </main>
+                    <div>
+                        <h1>▥ Dashboard</h1>
+                        <p>
+                            Overview of student data, prediction results,
+                            and key insights.
+                        </p>
+                    </div>
 
-    <!-- Send Flask data to external JavaScript -->
+                    <div class="data-filter">
+                        <span>▦</span>
+                        All Dataset
+                    </div>
+
+                </section>
+
+                <!-- KPI CARDS -->
+                <section class="modern-kpi-grid">
+                    <!-- Total Students -->
+                    <div class="modern-kpi-card purple-kpi">
+                        <div class="kpi-icon">👥</div>
+                        <h2>{{ total_students }}</h2>
+                        <p>Total Students</p>
+                        <small>Students in dataset</small>
+                    </div>
+
+                    <div class="modern-kpi-card green-kpi">
+                        <div class="kpi-icon">🎓</div>
+                        <h2>{{ pass_rate }}%</h2>
+                        <p>Pass Rate</p>
+                        <small>{{ pass_count }} students passed</small>
+                    </div>
+
+                    <div class="modern-kpi-card blue-kpi">
+                        <div class="kpi-icon">📈</div>
+                        <h2>{{ average_grade }}</h2>
+                        <p>Best Model Accuracy</p>
+                        <h2>{{ best_accuracy }}%</h2>
+                        <p>Average Final Grade</p>
+                        <small>{{ best_model_name }}</small>
+                    </div>
+
+                    <div class="modern-kpi-card orange-kpi">
+                        <div class="kpi-icon">⚠️</div>
+                        <h2>{{ fail_rate }}%</h2>
+                        <h2>{{ feature_count }}</h2>
+                        <p>Features Used</p>
+                        <small>Input variables</small>
+                        <p>Fail Rate</p>
+                    </div>
+
+                </section>
+
+                <!-- CHARTS ROW 1 -->
+                <section class="modern-chart-grid">
+
+                    <div class="modern-chart-card">
+                        <div class="chart-heading">
+                            <span>▦</span>
+                            <h2>Student Performance Distribution</h2>
+                        </div>
+
+                        <div class="modern-chart-container">
+                            <canvas id="gradeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="modern-chart-card">
+                        <div class="chart-heading">
+                            <span>◉</span>
+                            <h2>Prediction Results</h2>
+                        </div>
+
+                        <div class="modern-chart-container">
+                            <canvas id="passChart"></canvas>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- CHARTS ROW 2 -->
+                <section class="modern-chart-grid">
+
+                    <div class="modern-chart-card">
+                        <div class="chart-heading">
+                            <span>▥</span>
+                            <h2>Average Grade by Study Time</h2>
+                        </div>
+
+                        <div class="modern-chart-container">
+                            <canvas id="studyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="modern-chart-card">
+                        <div class="chart-heading">
+                            <span>◉</span>
+                            <h2>Gender Distribution</h2>
+                        </div>
+
+                        <div class="modern-chart-container">
+                            <canvas id="genderChart"></canvas>
+                        </div>
+                    </div>
+
+                </section>
+                
+                <!-- KEY INSIGHTS -->
+                <section class="modern-chart-card key-insights-section">
+
+                    <div class="chart-heading">
+                        <span>💡</span>
+                        <h2>Key Insights</h2>
+                    </div>
+
+                    <div class="insights-grid">
+
+                        {% for insight in key_insights %}
+
+                        <div class="insight-item">
+
+                            <h3>{{ insight.title }}</h3>
+
+                            <div class="insight-value">
+                                {{ insight.value }}
+                            </div>
+
+                            <p>{{ insight.description }}</p>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+                <!-- PROJECT INFORMATION -->
+                <section class="modern-chart-card project-information"
+                         id="about-project">
+
+                    <div class="chart-heading">
+                        <span>💡</span>
+                        <h2>About This Project</h2>
+                    </div>
+
+                    <p>
+                        This Machine Learning project analyzes student
+                        academic performance and predicts Pass/Fail status
+                        and grade categories using educational and
+                        demographic information.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>Machine Learning</span>
+                        <span>Scikit-learn</span>
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    Student Academic Performance Prediction System
+                    <span>For Educational Purposes</span>
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- FLASK DATA FOR JAVASCRIPT -->
     <script id="dashboard-data" type="application/json">
         {{ {
             "grade_counts": grade_counts,
